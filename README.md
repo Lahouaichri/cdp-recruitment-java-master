@@ -28,6 +28,12 @@ understand the steps during the interview
 1. Adding review does not work
 2. Using the delete button works but elements comes back when i refresh the page
 
+## Correcting Issues:
+Using the delete button :
+
+- Verifying the API's functionality with Postman 
+- Annotation ```@Transactional(readOnly = true)``` prevents the database from being updated after deletion.
+
 ## New Feature
 
 ```
