@@ -57,4 +57,15 @@ public class EventControllerTest {
         Event eventModified = eventController.findEvents().getFirst();
         assertThat(eventModified.getComment()).isEqualTo(commentToAdd);
     }
+
+    @Test
+    public void checkIfEventsAreFiltered() {
+        String filterOneOccurrence = "Wa";
+        String filterThreeOccurrence = "Ca";
+        List<Event> eventsFiltered = eventController.findEvents(filterOneOccurrence);
+        assertThat(eventsFiltered.size()).isEqualTo(1) ;
+
+        eventsFiltered = eventController.findEvents(filterThreeOccurrence);
+        assertThat(eventsFiltered.size()).isEqualTo(3) ;
+    }
 }

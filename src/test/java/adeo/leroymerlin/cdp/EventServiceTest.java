@@ -61,4 +61,15 @@ public class EventServiceTest {
         assertThat(eventModified.getComment()).isEqualTo(commentToAdd);
     }
 
+    @Test
+    public void checkIfEventsAreFiltered() {
+        String filterOneOccurrence = "Wa";
+        String filterThreeOccurrence = "Ca";
+        List<Event> eventsFiltered = eventService.getFilteredEvents(filterOneOccurrence);
+        assertThat(eventsFiltered.size()).isEqualTo(1) ;
+
+        eventsFiltered = eventService.getFilteredEvents(filterThreeOccurrence);
+        assertThat(eventsFiltered.size()).isEqualTo(3) ;
+    }
+
 }

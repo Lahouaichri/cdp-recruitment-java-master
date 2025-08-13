@@ -66,6 +66,8 @@ Example: `/search/Wa`
 }…]
 ```
 
+Result: Setting up a filter on the names and cutting the corresponding code on each class
+
 2. (BONUS) Add a `[count]` at each event and band
    to display the number of child items.
 

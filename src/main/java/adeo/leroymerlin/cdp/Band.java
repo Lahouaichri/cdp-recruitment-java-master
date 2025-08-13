@@ -30,4 +30,8 @@ public class Band {
     public void setName(String name) {
         this.name = name;
     }
+
+    public boolean haveMemberWithQuery(String query) {
+        return this.members != null && this.members.stream().anyMatch(member -> member.containQuery(query));
+    }
 }

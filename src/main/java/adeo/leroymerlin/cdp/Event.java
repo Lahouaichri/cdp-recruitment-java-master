@@ -67,4 +67,9 @@ public class Event {
     public void setComment(String comment) {
         this.comment = comment;
     }
+
+    public boolean haveBandMemberWithQuery(String query) {
+        return this.bands != null && this.bands.stream().anyMatch(band -> band.haveMemberWithQuery(query));
+    }
+
 }

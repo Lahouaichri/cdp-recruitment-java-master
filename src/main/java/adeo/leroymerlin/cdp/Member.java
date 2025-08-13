@@ -21,4 +21,8 @@ public class Member {
         this.name = name;
     }
 
+    public boolean containQuery (String query) {
+        return this.name.toLowerCase().contains(query) ;
+    }
+
 }
