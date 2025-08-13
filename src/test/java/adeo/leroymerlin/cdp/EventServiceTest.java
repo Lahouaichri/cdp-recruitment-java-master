@@ -1,5 +1,6 @@
 package adeo.leroymerlin.cdp;
 
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +13,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 public class EventServiceTest {
+
+    @Autowired
+    EntityManager em;
+
 
     @Autowired
     private EventRepository eventRepository;
@@ -41,4 +46,19 @@ public class EventServiceTest {
         List<Event> eventList = eventService.getEvents();
         assertThat(eventList.contains(eventToDelete)).isFalse();
     }
+
+
+    @Test
+    public void checkIfDataCanBeUpdated() {
+        String commentToAdd = "testing comment";
+        Event eventToModify = eventService.getEvents().getFirst();
+        assertThat(eventToModify.getComment()).isBlank();
+        eventToModify.setComment(commentToAdd);
+        em.clear();
+
+        eventService.update(eventToModify.getId(), eventToModify);
+        Event eventModified = eventService.getEvents().getFirst();
+        assertThat(eventModified.getComment()).isEqualTo(commentToAdd);
+    }
+
 }

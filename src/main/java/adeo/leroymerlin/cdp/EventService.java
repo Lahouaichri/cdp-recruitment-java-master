@@ -1,8 +1,10 @@
 package adeo.leroymerlin.cdp;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EventService {
@@ -26,5 +28,15 @@ public class EventService {
         // Filter the events list in pure JAVA here
 
         return events;
+    }
+
+    @Transactional()
+    public void update(Long id, Event modifiedEvent) {
+        Optional<Event> optionalEvent = eventRepository.findById(id) ;
+        optionalEvent.ifPresent(event -> {
+            event.setNbStars(modifiedEvent.getNbStars());
+            event.setComment(modifiedEvent.getComment());
+            eventRepository.save(event);
+        });
     }
 }

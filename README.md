@@ -34,6 +34,9 @@ Using the delete button :
 - Verifying the API's functionality with Postman 
 - Annotation ```@Transactional(readOnly = true)``` prevents the database from being updated after deletion.
 
+Adding review : 
+- Adding function to the service
+
 ## New Feature
 
 ```
