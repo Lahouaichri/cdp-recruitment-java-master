@@ -24,7 +24,7 @@ public class Band {
     }
 
     public String getName() {
-        return name;
+        return String.format("%s [%d]", this.name, this.members!=null ? this.members.size() : 0);
     }
 
     public void setName(String name) {

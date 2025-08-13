@@ -29,7 +29,7 @@ public class Event {
     }
 
     public String getTitle() {
-        return title;
+        return String.format("%s [%d]", this.title, this.bands!=null ? this.bands.size() : 0);
     }
 
     public void setTitle(String title) {
@@ -69,7 +69,7 @@ public class Event {
     }
 
     public boolean haveBandMemberWithQuery(String query) {
-        return this.bands != null && this.bands.stream().anyMatch(band -> band.haveMemberWithQuery(query));
+            return this.bands != null && this.bands.stream().anyMatch(band -> band.haveMemberWithQuery(query));
     }
 
 }

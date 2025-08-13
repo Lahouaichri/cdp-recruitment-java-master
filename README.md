@@ -88,6 +88,8 @@ Example: `/search/Wa`
 }…]
 ```
 
+Result: Change the name displayed by adding size of list after checking if the list is not null.
+
 ## Requirements
 
 The code must be available in a GIT repository
